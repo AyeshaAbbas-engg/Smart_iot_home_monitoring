@@ -3,16 +3,14 @@
 
   {"id":"mqtt_sensors","type":"mqtt in","z":"flow1","name":"Sensors","topic":"iot/sensors/#","broker":"broker1","datatype":"utf8","x":100,"y":80,"wires":[["ws_format","threshold_check"]]},
   {"id":"mqtt_status","type":"mqtt in","z":"flow1","name":"Status","topic":"iot/status/#","broker":"broker1","datatype":"utf8","x":100,"y":160,"wires":[["ws_format"]]},
-  {"id":"mqtt_alerts","type":"mqtt in","z":"flow1","name":"Anomaly Alerts","topic":"iot/alerts/#","broker":"broker1","datatype":"utf8","x":100,"y":240,"wires":[["ws_format","telegram_send"]]},
+  {"id":"mqtt_alerts","type":"mqtt in","z":"flow1","name":"Anomaly Alerts","topic":"iot/alerts/#","broker":"broker1","datatype":"utf8","x":100,"y":240,"wires":[["ws_format","log_alert"]]},
 
   {"id":"ws_format","type":"function","z":"flow1","name":"Format WS","func":"msg.payload = JSON.stringify({topic: msg.topic, payload: msg.payload});\nreturn msg;","outputs":1,"x":320,"y":80,"wires":[["ws_out"]]},
   {"id":"ws_out","type":"websocket out","z":"flow1","name":"WS Output","server":"ws_server","x":500,"y":80,"wires":[]},
 
-  {"id":"threshold_check","type":"function","z":"flow1","name":"Threshold Check","func":"var topic = msg.topic.split('/').pop();\nvar value = parseFloat(msg.payload);\nvar alert = null;\n\nif (topic === 'gas' && value > 400) alert = '🚨 GAS ALERT: ' + value + ' (threshold: 400)';\nelse if (topic === 'temperature' && value > 40) alert = '🌡️ TEMP ALERT: ' + value + '°C (threshold: 40)';\nelse if (topic === 'humidity' && value > 80) alert = '💧 HUMIDITY ALERT: ' + value + '% (threshold: 80)';\n\nif (alert) { msg.payload = alert; return msg; }\nreturn null;","outputs":1,"x":320,"y":160,"wires":[["telegram_send"]]},
+  {"id":"threshold_check","type":"function","z":"flow1","name":"Threshold Check","func":"var topic = msg.topic.split('/').pop();\nvar value = parseFloat(msg.payload);\nvar alert = null;\n\nif (topic === 'gas' && value > 400) alert = 'GAS ALERT: ' + value + ' (threshold: 400)';\nelse if (topic === 'temperature' && value > 40) alert = 'TEMP ALERT: ' + value + ' C (threshold: 40)';\nelse if (topic === 'humidity' && value > 80) alert = 'HUMIDITY ALERT: ' + value + '% (threshold: 80)';\n\nif (alert) { msg.payload = alert; return msg; }\nreturn null;","outputs":1,"x":320,"y":160,"wires":[["log_alert"]]},
 
-  {"id":"telegram_send","type":"function","z":"flow1","name":"Format Telegram","func":"var text = '🚨 IoT ALERT\\n' + msg.payload + '\\nTime: ' + new Date().toLocaleString();\nmsg.payload = { chatId: flow.get('telegram_chat_id') || 'YOUR_CHAT_ID', type: 'message', content: text };\nreturn msg;","outputs":1,"x":520,"y":240,"wires":[["telegram_out"]]},
-
-  {"id":"telegram_out","type":"http request","z":"flow1","name":"Telegram API","method":"POST","ret":"txt","url":"","x":720,"y":240,"wires":[[]]},
+  {"id":"log_alert","type":"debug","z":"flow1","name":"Alert Log","active":true,"tosidebar":true,"console":false,"tostatus":true,"complete":"payload","x":520,"y":200,"wires":[]},
 
   {"id":"arm_cmd","type":"websocket in","z":"flow1","name":"WS Commands","server":"ws_server","x":100,"y":340,"wires":[["cmd_process"]]},
   {"id":"cmd_process","type":"function","z":"flow1","name":"Process Cmd","func":"try {\n  var data = JSON.parse(msg.payload);\n  if (data.command === 'arm') {\n    msg.topic = 'iot/command/arm';\n    msg.payload = data.value;\n    return msg;\n  }\n} catch(e) {}\nreturn null;","outputs":1,"x":320,"y":340,"wires":[["mqtt_cmd_out"]]},
