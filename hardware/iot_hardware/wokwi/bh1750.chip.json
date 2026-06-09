@@ -1,0 +1,21 @@
+{
+  "name": "BH1750",
+  "author": "Smart IoT Project",
+  "pins": ["VCC", "GND", "SCL", "SDA", "ADDR"],
+  "i2c": {
+    "address": 35,
+    "dataPinName": "SDA",
+    "clockPinName": "SCL"
+  },
+  "controls": [
+    {
+      "id": "lux",
+      "label": "Light (lux)",
+      "type": "range",
+      "min": 0,
+      "max": 65535,
+      "step": 1,
+      "value": 200
+    }
+  ]
+}

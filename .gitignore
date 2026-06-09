@@ -1,0 +1,13 @@
+# Secrets
+software/.env
+
+# PlatformIO build
+hardware/iot_hardware/.pio/
+
+# IDE
+hardware/iot_hardware/.vscode/c_cpp_properties.json
+hardware/iot_hardware/.vscode/launch.json
+
+# OS
+.DS_Store
+Thumbs.db

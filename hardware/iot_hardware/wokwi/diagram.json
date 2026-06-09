@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "author": "Smart IoT Project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 57.6,
+      "left": 225.64,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -182.1,
+      "left": 81,
+      "attrs": { "temperature": "31", "humidity": "55" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad",
+      "top": -136.4,
+      "left": -330.4,
+      "attrs": { "keys": "123A456B789C*0#D", "columns": "4" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": -92,
+      "left": -45.78,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "mq2sim",
+      "top": 56.3,
+      "left": 76.6,
+      "attrs": { "value": "200" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 69.6,
+      "left": -36.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -280,
+      "left": 220,
+      "attrs": { "pins": "i2c", "address": "0x27" }
+    },
+    {
+      "type": "chip-bh1750",
+      "id": "bh1750",
+      "top": 200,
+      "left": 420,
+      "attrs": { "lux": "200" }
+    }
+  ],
+  "connections": [
+    [ "esp:4", "dht:SDA", "green", [ "v0" ] ],
+    [ "esp:3V3", "dht:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "dht:GND", "black", [ "v0" ] ],
+
+    [ "esp:21", "lcd:SDA", "green", [ "v0" ] ],
+    [ "esp:22", "lcd:SCL", "blue", [ "v0" ] ],
+    [ "esp:5V", "lcd:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "lcd:GND", "black", [ "v0" ] ],
+
+    [ "esp:21", "bh1750:SDA", "green", [ "v0" ] ],
+    [ "esp:22", "bh1750:SCL", "blue", [ "v0" ] ],
+    [ "esp:3V3", "bh1750:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "bh1750:GND", "black", [ "v0" ] ],
+    [ "bh1750:ADDR", "esp:GND.1", "black", [ "v0" ] ],
+
+    [ "esp:19", "keypad:R1", "orange", [ "v0" ] ],
+    [ "esp:14", "keypad:R2", "orange", [ "v0" ] ],
+    [ "esp:12", "keypad:R3", "orange", [ "v0" ] ],
+    [ "esp:13", "keypad:R4", "orange", [ "v0" ] ],
+    [ "esp:18", "keypad:C1", "yellow", [ "v0" ] ],
+    [ "esp:5", "keypad:C2", "yellow", [ "v0" ] ],
+    [ "esp:23", "keypad:C3", "yellow", [ "v0" ] ],
+    [ "esp:15", "keypad:C4", "yellow", [ "v0" ] ],
+
+    [ "esp:27", "pir:OUT", "purple", [ "v0" ] ],
+    [ "esp:3V3", "pir:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "pir:GND", "black", [ "v0" ] ],
+
+    [ "esp:34", "mq2sim:SIG", "brown", [ "v0" ] ],
+    [ "esp:3V3", "mq2sim:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "mq2sim:GND", "black", [ "v0" ] ],
+
+    [ "esp:26", "buzzer:1", "cyan", [ "v0" ] ],
+    [ "esp:GND.1", "buzzer:2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,61 @@
+{
+  "annotations": {"list": []},
+  "title": "IoT Environment Monitor",
+  "uid": "iot-env-monitor",
+  "panels": [
+    {
+      "id": 1, "type": "gauge", "title": "Temperature (°C)",
+      "gridPos": {"h": 8, "w": 6, "x": 0, "y": 0},
+      "fieldConfig": {"defaults": {"min": 0, "max": 50, "thresholds": {"steps": [{"value": 0, "color": "blue"}, {"value": 25, "color": "green"}, {"value": 35, "color": "yellow"}, {"value": 40, "color": "red"}]}}},
+      "datasource": {"type": "influxdb", "uid": "P951FEA4DE68E13C5"},
+      "targets": [{"refId": "A", "query": "from(bucket:\"iot_data\") |> range(start:-5m) |> filter(fn:(r) => r.topic == \"iot/sensors/temperature\") |> last()"}]
+    },
+    {
+      "id": 2, "type": "gauge", "title": "Humidity (%)",
+      "gridPos": {"h": 8, "w": 6, "x": 6, "y": 0},
+      "fieldConfig": {"defaults": {"min": 0, "max": 100, "thresholds": {"steps": [{"value": 0, "color": "green"}, {"value": 60, "color": "yellow"}, {"value": 80, "color": "red"}]}}},
+      "datasource": {"type": "influxdb", "uid": "P951FEA4DE68E13C5"},
+      "targets": [{"refId": "A", "query": "from(bucket:\"iot_data\") |> range(start:-5m) |> filter(fn:(r) => r.topic == \"iot/sensors/humidity\") |> last()"}]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Gas Level (ADC)",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "fieldConfig": {"defaults": {"thresholds": {"steps": [{"value": 0, "color": "green"}, {"value": 400, "color": "red"}]}}},
+      "datasource": {"type": "influxdb", "uid": "P951FEA4DE68E13C5"},
+      "targets": [{"refId": "A", "query": "from(bucket:\"iot_data\") |> range(start:-30m) |> filter(fn:(r) => r.topic == \"iot/sensors/gas\")"}]
+    },
+    {
+      "id": 4, "type": "stat", "title": "Motion",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 8},
+      "fieldConfig": {"defaults": {"mappings": [{"type": "value", "options": {"0": {"text": "No Motion", "color": "green"}, "1": {"text": "MOTION!", "color": "red"}}}]}},
+      "datasource": {"type": "influxdb", "uid": "P951FEA4DE68E13C5"},
+      "targets": [{"refId": "A", "query": "from(bucket:\"iot_data\") |> range(start:-1m) |> filter(fn:(r) => r.topic == \"iot/sensors/motion\") |> last()"}]
+    },
+    {
+      "id": 5, "type": "stat", "title": "System Status",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 8},
+      "fieldConfig": {"defaults": {"mappings": [{"type": "value", "options": {"0": {"text": "DISARMED", "color": "green"}, "1": {"text": "ARMED", "color": "red"}}}]}},
+      "datasource": {"type": "influxdb", "uid": "P951FEA4DE68E13C5"},
+      "targets": [{"refId": "A", "query": "from(bucket:\"iot_data\") |> range(start:-1m) |> filter(fn:(r) => r.topic == \"iot/status/armed\") |> last()"}]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Temperature & Humidity History",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "datasource": {"type": "influxdb", "uid": "P951FEA4DE68E13C5"},
+      "targets": [
+        {"refId": "A", "query": "from(bucket:\"iot_data\") |> range(start:-1h) |> filter(fn:(r) => r.topic == \"iot/sensors/temperature\")"},
+        {"refId": "B", "query": "from(bucket:\"iot_data\") |> range(start:-1h) |> filter(fn:(r) => r.topic == \"iot/sensors/humidity\")"}
+      ]
+    },
+    {
+      "id": 7, "type": "gauge", "title": "Heat Index",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 12},
+      "fieldConfig": {"defaults": {"min": 0, "max": 60, "thresholds": {"steps": [{"value": 0, "color": "green"}, {"value": 32, "color": "yellow"}, {"value": 40, "color": "orange"}, {"value": 50, "color": "red"}]}}},
+      "datasource": {"type": "influxdb", "uid": "P951FEA4DE68E13C5"},
+      "targets": [{"refId": "A", "query": "from(bucket:\"iot_data\") |> range(start:-5m) |> filter(fn:(r) => r.topic == \"iot/sensors/heat_index\") |> last()"}]
+    }
+  ],
+  "time": {"from": "now-30m", "to": "now"},
+  "refresh": "5s",
+  "schemaVersion": 38
+}
